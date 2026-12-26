@@ -16,17 +16,10 @@ c'est presque tout. Sans IA, sans rien à installer : on copie un dossier.
 
 ### Installation
 
-1. Téléchargez ce dépôt (**Code ▸ Download ZIP**), décompressez-le, puis
-   **renommez le dossier `effets-de-page`**. GIMP exige que le dossier porte le
-   nom du script `effets-de-page.py` : sinon, il ne montre pas le greffon.
-
-   Avec Git, directement au bon nom :
-
-   ```bash
-   git clone https://github.com/mamipi972/page-corner_effect.git effets-de-page
-   ```
-
-2. Copiez ce dossier dans le dossier des greffons de GIMP 3 :
+1. Téléchargez **[effets-de-page.zip](https://github.com/mamipi972/page-corner_effect/releases/latest/download/effets-de-page.zip)**.
+   Il contient le dossier `effets-de-page`, déjà au bon nom.
+2. Décompressez-le, puis copiez le dossier **`effets-de-page`** (celui qui contient
+   directement les fichiers `.py`) dans le dossier des greffons de GIMP 3 :
    - **Windows** : `%APPDATA%\GIMP\3.0\plug-ins\`
    - **macOS** : `~/Library/Application Support/GIMP/3.0/plug-ins/`
    - **Linux** : `~/.config/GIMP/3.0/plug-ins/`
@@ -40,6 +33,16 @@ c'est presque tout. Sans IA, sans rien à installer : on copie un dossier.
    ```
 
 4. Redémarrez GIMP. Le greffon est dans **Filtres ▸ Décoration ▸ Effets de page…**
+
+**Le greffon n'apparaît pas ?** Le dossier doit s'appeler exactement
+`effets-de-page` et ne pas être rangé dans un second dossier du même nom : le
+chemin doit finir par `plug-ins/effets-de-page/effets-de-page.py`.
+
+Avec Git, dans le dossier des greffons :
+
+```bash
+git clone https://github.com/mamipi972/page-corner_effect.git effets-de-page
+```
 
 Si vous aviez l'ancienne version, supprimez son dossier `page-effects` : son
 sous-menu **Filtres ▸ Effets de page** disparaît avec lui.
@@ -166,17 +169,10 @@ all there is to it. No AI, nothing to install: just copy a folder.
 
 ### Installation
 
-1. Download this repository (**Code ▸ Download ZIP**), unzip it, then **rename
-   the folder to `effets-de-page`**. GIMP requires the folder to have the same
-   name as the script `effets-de-page.py`; otherwise the plug-in does not show up.
-
-   With Git, directly under the right name:
-
-   ```bash
-   git clone https://github.com/mamipi972/page-corner_effect.git effets-de-page
-   ```
-
-2. Copy that folder into the GIMP 3 plug-ins folder:
+1. Download **[effets-de-page.zip](https://github.com/mamipi972/page-corner_effect/releases/latest/download/effets-de-page.zip)**.
+   It contains the `effets-de-page` folder, already correctly named.
+2. Unzip it, then copy the **`effets-de-page`** folder (the one that directly
+   contains the `.py` files) into the GIMP 3 plug-ins folder:
    - **Windows**: `%APPDATA%\GIMP\3.0\plug-ins\`
    - **macOS**: `~/Library/Application Support/GIMP/3.0/plug-ins/`
    - **Linux**: `~/.config/GIMP/3.0/plug-ins/`
@@ -190,6 +186,16 @@ all there is to it. No AI, nothing to install: just copy a folder.
    ```
 
 4. Restart GIMP. The plug-in is under **Filters ▸ Decor ▸ Page effects…**
+
+**The plug-in does not show up?** The folder must be named exactly
+`effets-de-page` and must not sit inside a second folder of the same name: the
+path must end with `plug-ins/effets-de-page/effets-de-page.py`.
+
+With Git, in the plug-ins folder:
+
+```bash
+git clone https://github.com/mamipi972/page-corner_effect.git effets-de-page
+```
 
 If you had the previous version, delete its `page-effects` folder: its
 **Filters ▸ Effets de page** submenu goes away with it.

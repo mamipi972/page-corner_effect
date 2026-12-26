@@ -16,14 +16,14 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
-Coin de page — greffon GIMP 3
+Effets de page — greffon GIMP 3
 Fait tourner, arrache ou déchire la page que forme un calque. Le calque
 d'origine n'est pas modifié : il est seulement masqué (œil fermé), et l'effet
 est fait de calques séparés, posés juste au-dessus.
 
-Installation : copier le dossier « coin-de-page » (coin-de-page.py +
-coin_de_page_core.py) dans le dossier plug-ins de GIMP 3.
-Menu : Filtres ▸ Décoration ▸ Coin de page…
+Installation : copier le dossier « effets-de-page » (effets-de-page.py +
+effets_de_page_core.py) dans le dossier plug-ins de GIMP 3.
+Menu : Filtres ▸ Décoration ▸ Effets de page…
 """
 import datetime
 import json
@@ -42,14 +42,14 @@ from gi.repository import Gimp, GimpUi, Gegl, GLib, GObject, Gtk, Gdk  # noqa: E
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cairo  # noqa: E402  (active aussi le lien pycairo <-> GTK pour le dessin)
-import coin_de_page_core as core  # noqa: E402
-from coin_de_page_core import _  # noqa: E402  (textes dans la langue de GIMP)
+import effets_de_page_core as core  # noqa: E402
+from effets_de_page_core import _  # noqa: E402  (textes dans la langue de GIMP)
 
-PROC = "plug-in-coin-de-page"           # nom de la procédure : stable, jamais renommé
-PARASITE = "coin-de-page-params"        # réglages gardés dans chaque calque produit
-LAST_FILE = "coin-de-page-last.json"    # derniers réglages, dans le profil GIMP
-LOG_FILE = "coin-de-page-erreurs.log"   # détail des erreurs, dans le profil GIMP
-NOM = "Coin de page"
+PROC = "plug-in-effets-de-page"           # nom de la procédure : stable, jamais renommé
+PARASITE = "effets-de-page-params"        # réglages gardés dans chaque calque produit
+LAST_FILE = "effets-de-page-last.json"    # derniers réglages, dans le profil GIMP
+LOG_FILE = "effets-de-page-erreurs.log"   # détail des erreurs, dans le profil GIMP
+NOM = "Effets de page"
 # Calques produits, du bas de la pile vers le haut : (rôle, nom)
 ROLES = [("papier", "papier"), ("page", "page"), ("ombre", "ombre"), ("rabat", "rabat")]
 
@@ -766,7 +766,7 @@ def build(image, target, jeu, scene, p, rect):
 # --------------------------------------------------------------------------
 # Greffon
 # --------------------------------------------------------------------------
-class CoinDePage(Gimp.PlugIn):
+class EffetsDePage(Gimp.PlugIn):
     def do_query_procedures(self):
         return [PROC]
 
@@ -777,7 +777,7 @@ class CoinDePage(Gimp.PlugIn):
         proc = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, self.run, None)
         proc.set_image_types("RGB*, GRAY*, INDEXED*")
         proc.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
-        proc.set_menu_label(_("_Coin de page…"))
+        proc.set_menu_label(_("_Effets de page…"))
         proc.add_menu_path("<Image>/Filters/Decor/")
         proc.set_documentation(
             _("Coin de page qui tourne, papier arraché ou déchiré"),
@@ -932,4 +932,4 @@ class CoinDePage(Gimp.PlugIn):
         return out
 
 
-Gimp.main(CoinDePage.__gtype__, sys.argv)
+Gimp.main(EffetsDePage.__gtype__, sys.argv)

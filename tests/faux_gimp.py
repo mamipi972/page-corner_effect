@@ -9,7 +9,7 @@ Seuls Gimp, GimpUi et Gegl sont simulés. GTK, GLib et GObject sont les vrais :
 la fenêtre du greffon est donc construite pour de bon (il faut PyGObject et
 GTK 3, et un écran — réel ou virtuel, par exemple avec xvfb-run).
 
-Reprise de « Chute de neige » et complétée pour « Coin de page » : copie d'un
+Reprise de « Chute de neige » et complétée pour « Effets de page » : copie d'un
 calque, masque de calque et sa mise à jour, sélection et ses bornes, groupes.
 Ces appels ont été exécutés dans GIMP 3.2.2 (voir « État de vérification »
 dans le README).

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Miguel
 """
-Tests de « Coin de page », sans GIMP.
+Tests de « Effets de page », sans GIMP.
 
     python3 -m unittest discover -s tests -t tests              moteur seul
     xvfb-run -a python3 -m unittest discover -s tests -t tests  moteur + greffon + fenêtre
@@ -25,12 +25,12 @@ sys.path.insert(0, RACINE)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import cairo  # noqa: E402
-import coin_de_page_core as core  # noqa: E402
+import effets_de_page_core as core  # noqa: E402
 
 try:
     import faux_gimp
     PROFIL = tempfile.mkdtemp(prefix="faux-profil-gimp-")
-    greffon, Gimp = faux_gimp.charger("coin-de-page.py", PROFIL)
+    greffon, Gimp = faux_gimp.charger("effets-de-page.py", PROFIL)
     from gi.repository import Gdk, Gtk
     RAISON = None
 except Exception as e:  # noqa: BLE001 — PyGObject ou GTK 3 absents
@@ -210,7 +210,7 @@ class Langue(unittest.TestCase):
     def test_tout_est_traduit(self):
         """Chaque texte passé à _() a sa version anglaise, avec les mêmes variables."""
         textes = [n for liste in (core.EFFETS, core.COINS) for _k, n in liste] + list(core.AIDES.values())
-        for nom in ("coin-de-page.py", "coin_de_page_core.py"):
+        for nom in ("effets-de-page.py", "effets_de_page_core.py"):
             with open(os.path.join(RACINE, nom), encoding="utf-8") as f:
                 arbre = ast.parse(f.read())
             for n in ast.walk(arbre):
@@ -225,7 +225,7 @@ class Langue(unittest.TestCase):
 
 
 def lancer(image, calque=None, **settings):
-    proc = greffon.CoinDePage().do_create_procedure(greffon.PROC)
+    proc = greffon.EffetsDePage().do_create_procedure(greffon.PROC)
     return proc.run_func(proc, Gimp.RunMode.NONINTERACTIVE, image,
                          [calque] if calque else image.get_selected_layers(),
                          faux_gimp.FauxConfig(settings=json.dumps(settings)), None)
@@ -248,12 +248,12 @@ class Greffon(unittest.TestCase):
         self.photo.set_offsets(7, 3)
 
     def noms(self):
-        return [c.get_name().replace("Coin de page : ", "") for c in self.image.layers]
+        return [c.get_name().replace("Effets de page : ", "") for c in self.image.layers]
 
     def test_enregistrement(self):
-        proc = greffon.CoinDePage().do_create_procedure(greffon.PROC)
+        proc = greffon.EffetsDePage().do_create_procedure(greffon.PROC)
         self.assertEqual(proc.menu_paths, ["<Image>/Filters/Decor/"])
-        self.assertEqual(proc.menu_label, "_Coin de page…")
+        self.assertEqual(proc.menu_label, "_Effets de page…")
         self.assertEqual(list(proc.arguments), ["settings"])
 
     def test_calques_crees_par_effet(self):

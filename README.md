@@ -1,4 +1,4 @@
-# Coin de page / Page corner — GIMP 3
+# Effets de page / Page effects — GIMP 3
 
 **[Français](#français)** · **[English](#english)**
 
@@ -17,13 +17,13 @@ c'est presque tout. Sans IA, sans rien à installer : on copie un dossier.
 ### Installation
 
 1. Téléchargez ce dépôt (**Code ▸ Download ZIP**), décompressez-le, puis
-   **renommez le dossier `coin-de-page`**. GIMP exige que le dossier porte le
-   nom du script `coin-de-page.py` : sinon, il ne montre pas le greffon.
+   **renommez le dossier `effets-de-page`**. GIMP exige que le dossier porte le
+   nom du script `effets-de-page.py` : sinon, il ne montre pas le greffon.
 
    Avec Git, directement au bon nom :
 
    ```bash
-   git clone https://github.com/mamipi972/page-corner_effect.git coin-de-page
+   git clone https://github.com/mamipi972/page-corner_effect.git effets-de-page
    ```
 
 2. Copiez ce dossier dans le dossier des greffons de GIMP 3 :
@@ -36,13 +36,13 @@ c'est presque tout. Sans IA, sans rien à installer : on copie un dossier.
 3. Sous **macOS et Linux**, rendez le script exécutable (chemin à adapter) :
 
    ```bash
-   chmod +x ~/.config/GIMP/3.0/plug-ins/coin-de-page/coin-de-page.py
+   chmod +x ~/.config/GIMP/3.0/plug-ins/effets-de-page/effets-de-page.py
    ```
 
-4. Redémarrez GIMP. Le greffon est dans **Filtres ▸ Décoration ▸ Coin de page…**
+4. Redémarrez GIMP. Le greffon est dans **Filtres ▸ Décoration ▸ Effets de page…**
 
-Si vous aviez l'ancienne version, supprimez son dossier `page-effects` : le
-menu « Effets de page » disparaît avec lui.
+Si vous aviez l'ancienne version, supprimez son dossier `page-effects` : son
+sous-menu **Filtres ▸ Effets de page** disparaît avec lui.
 
 ![Le greffon dans le menu Filtres ▸ Décoration](captures/menu-fr.png)
 
@@ -50,7 +50,7 @@ menu « Effets de page » disparaît avec lui.
 
 1. Placez la photo à découvrir dans un calque **en dessous** (facultatif : sans
    elle, le dessous est transparent).
-2. Sélectionnez le calque du dessus, puis **Filtres ▸ Décoration ▸ Coin de page…**
+2. Sélectionnez le calque du dessus, puis **Filtres ▸ Décoration ▸ Effets de page…**
 3. Cliquez sur l'une des six vignettes : elles montrent l'effet sur **votre** image.
 4. Dans l'aperçu, tirez le coin, ou cliquez pour placer le trou ou la bande.
 5. **Appliquer**.
@@ -75,10 +75,10 @@ greffon. Le rectangle qui l'entoure devient la page.
 
 Des calques séparés, au-dessus de l'original :
 
-- `Coin de page : page` : une copie de la photo, découpée par un masque ;
-- `Coin de page : papier` : le bord blanc des déchirures ;
-- `Coin de page : ombre` ;
-- `Coin de page : rabat` : le dos de la page, ou le rouleau de la bande.
+- `Effets de page : page` : une copie de la photo, découpée par un masque ;
+- `Effets de page : papier` : le bord blanc des déchirures ;
+- `Effets de page : ombre` ;
+- `Effets de page : rabat` : le dos de la page, ou le rouleau de la bande.
 
 **L'original n'est pas modifié** : son œil est seulement fermé. Tout se défait
 en une seule annulation (**Ctrl+Z**).
@@ -103,7 +103,7 @@ Dans **Filtres ▸ Développement ▸ Python-Fu ▸ Console** :
 
 ```python
 image = Gimp.get_images()[0]
-proc = Gimp.get_pdb().lookup_procedure("plug-in-coin-de-page")
+proc = Gimp.get_pdb().lookup_procedure("plug-in-effets-de-page")
 cfg = proc.create_config()
 cfg.set_property("run-mode", Gimp.RunMode.NONINTERACTIVE)
 cfg.set_property("image", image)
@@ -128,7 +128,7 @@ l'ancienne version (`plug-in-pe-page-curl`, `plug-in-pe-paper-tear`) n'existent 
 - L'aperçu ne montre pas les calques situés au-dessus de celui qui est traité.
 - Le dos de la page est d'une couleur unie : la photo n'y transparaît pas.
 - En cas d'erreur, joignez à votre signalement le fichier
-  `coin-de-page-erreurs.log` du dossier de profil de GIMP.
+  `effets-de-page-erreurs.log` du dossier de profil de GIMP.
 
 ### Tests et état de vérification
 
@@ -167,13 +167,13 @@ all there is to it. No AI, nothing to install: just copy a folder.
 ### Installation
 
 1. Download this repository (**Code ▸ Download ZIP**), unzip it, then **rename
-   the folder to `coin-de-page`**. GIMP requires the folder to have the same
-   name as the script `coin-de-page.py`; otherwise the plug-in does not show up.
+   the folder to `effets-de-page`**. GIMP requires the folder to have the same
+   name as the script `effets-de-page.py`; otherwise the plug-in does not show up.
 
    With Git, directly under the right name:
 
    ```bash
-   git clone https://github.com/mamipi972/page-corner_effect.git coin-de-page
+   git clone https://github.com/mamipi972/page-corner_effect.git effets-de-page
    ```
 
 2. Copy that folder into the GIMP 3 plug-ins folder:
@@ -186,19 +186,19 @@ all there is to it. No AI, nothing to install: just copy a folder.
 3. On **macOS and Linux**, make the script executable (adapt the path):
 
    ```bash
-   chmod +x ~/.config/GIMP/3.0/plug-ins/coin-de-page/coin-de-page.py
+   chmod +x ~/.config/GIMP/3.0/plug-ins/effets-de-page/effets-de-page.py
    ```
 
-4. Restart GIMP. The plug-in is under **Filters ▸ Decor ▸ Page corner…**
+4. Restart GIMP. The plug-in is under **Filters ▸ Decor ▸ Page effects…**
 
-If you had the previous version, delete its `page-effects` folder: the
-“Effets de page” menu goes away with it.
+If you had the previous version, delete its `page-effects` folder: its
+**Filters ▸ Effets de page** submenu goes away with it.
 
 ### Usage
 
 1. Put the photo to reveal in a layer **below** (optional: without it, the area
    under the page is transparent).
-2. Select the upper layer, then **Filters ▸ Decor ▸ Page corner…**
+2. Select the upper layer, then **Filters ▸ Decor ▸ Page effects…**
 3. Click one of the six thumbnails: they show the effect on **your** image.
 4. In the preview, drag the corner, or click to place the hole or the strip.
 5. **Apply**.
@@ -223,10 +223,10 @@ rectangle around it becomes the page.
 
 Separate layers, above the original:
 
-- `Page corner: page`: a copy of the photo, cut out by a mask;
-- `Page corner: paper`: the white edge of the tears;
-- `Page corner: shadow`;
-- `Page corner: flap`: the back of the page, or the roll of the strip.
+- `Page effects: page`: a copy of the photo, cut out by a mask;
+- `Page effects: paper`: the white edge of the tears;
+- `Page effects: shadow`;
+- `Page effects: flap`: the back of the page, or the roll of the strip.
 
 **The original is not modified**: it is only hidden (its eye is off).
 Everything is undone in a single step (**Ctrl+Z**).
@@ -248,7 +248,7 @@ In **Filters ▸ Development ▸ Python-Fu ▸ Console**:
 
 ```python
 image = Gimp.get_images()[0]
-proc = Gimp.get_pdb().lookup_procedure("plug-in-coin-de-page")
+proc = Gimp.get_pdb().lookup_procedure("plug-in-effets-de-page")
 cfg = proc.create_config()
 cfg.set_property("run-mode", Gimp.RunMode.NONINTERACTIVE)
 cfg.set_property("image", image)
@@ -276,7 +276,7 @@ version (`plug-in-pe-page-curl`, `plug-in-pe-paper-tear`) no longer exist.
 - The strip always tears from left to right.
 - The preview does not show the layers above the one being processed.
 - The back of the page is a plain color: the photo does not show through.
-- If an error occurs, attach the file `coin-de-page-erreurs.log` from the GIMP
+- If an error occurs, attach the file `effets-de-page-erreurs.log` from the GIMP
   profile folder to your report.
 
 ### Tests and verification status

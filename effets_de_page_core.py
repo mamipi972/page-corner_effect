@@ -15,7 +15,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
-Moteur du greffon « Coin de page » pour GIMP 3.
+Moteur du greffon « Effets de page » pour GIMP 3.
 
 Indépendant de GIMP : n'utilise que la bibliothèque standard et pycairo.
 
@@ -33,7 +33,7 @@ papier. L'écart entre les deux est la frange blanche. Le relief est un bruit
 tiré d'une graine : même numéro, même déchirure.
 
 Ligne de commande (pour essayer sans GIMP, image PNG seulement) :
-    python3 coin_de_page_core.py photo.png sortie.png [--dessous autre.png]
+    python3 effets_de_page_core.py photo.png sortie.png [--dessous autre.png]
                                  [--reglages '{"effet": "trou"}']
 """
 import json
@@ -155,8 +155,8 @@ FLOU_REDUIT = 3.0                      # px : flou appliqué sur une copie rédu
 
 
 EN = {
-    "Coin de page": "Page corner",
-    "_Coin de page…": "Page _corner…",
+    "Effets de page": "Page effects",
+    "_Effets de page…": "Page _effects…",
     "Coin de page qui tourne, papier arraché ou déchiré":
         "Turning page corner, torn-off or ripped paper",
     "Fait tourner, arrache ou déchire la page que forme le calque, dans des "
@@ -888,7 +888,7 @@ def saisit(p, x, y, w, h, coin=None):
 # --------------------------------------------------------------------------
 def main(argv):
     import argparse
-    ap = argparse.ArgumentParser(description="Coin de page, sans GIMP (PNG seulement).")
+    ap = argparse.ArgumentParser(description="Effets de page, sans GIMP (PNG seulement).")
     ap.add_argument("photo")
     ap.add_argument("sortie")
     ap.add_argument("--dessous", help="image PNG qui apparaît sous la page")

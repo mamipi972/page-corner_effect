@@ -148,7 +148,10 @@ par script, ainsi que des essais avec une sélection, des niveaux de gris, un ma
 existant, un groupe, une image en 32 bits flottants et un fichier XCF rouvert.
 Durée mesurée par script : 0,5 à 0,7 s sur 2400 × 1600, 1,7 à 3,5 s sur 6000 × 4000.
 
-**Pas encore essayé** : Windows, macOS, GIMP 3.0.
+Essayé aussi par l'auteur sur **GIMP 3.2.8 sous Windows** (Intel N100, 8 Go de
+mémoire) : installation, trou déchiré et son ombre.
+
+**Pas encore essayé** : macOS, GIMP 3.0.
 
 ### Licence
 
@@ -300,7 +303,10 @@ trials using a selection, grayscale, an existing mask, a layer group, a 32-bit
 floating point image and a reopened XCF file. Time measured by script: 0.5 to 0.7 s
 at 2400 × 1600, 1.7 to 3.5 s at 6000 × 4000.
 
-**Not tried yet**: Windows, macOS, GIMP 3.0.
+Also tried by the author on **GIMP 3.2.8 on Windows** (Intel N100, 8 GB of
+memory): installation, torn hole and its shadow.
+
+**Not tried yet**: macOS, GIMP 3.0.
 
 ### License
 

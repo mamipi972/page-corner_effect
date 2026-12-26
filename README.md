@@ -136,7 +136,7 @@ l'ancienne version (`plug-in-pe-page-curl`, `plug-in-pe-paper-tear`) n'existent 
 xvfb-run -a python3 -m unittest discover -s tests -t tests
 ```
 
-Les 44 tests tournent sans GIMP, avec une doublure de son API.
+Les 45 tests tournent sans GIMP, avec une doublure de son API.
 
 Constat du **2026-12-26**, version 2.0, sur **GIMP 3.2.2 sous Linux** (écran
 virtuel, commandé par script) : menu, fenêtre en français et en anglais, geste
@@ -285,7 +285,7 @@ version (`plug-in-pe-page-curl`, `plug-in-pe-paper-tear`) no longer exist.
 xvfb-run -a python3 -m unittest discover -s tests -t tests
 ```
 
-The 44 tests run without GIMP, using a stand-in for its API.
+The 45 tests run without GIMP, using a stand-in for its API.
 
 As of **2026-12-26**, version 2.0, on **GIMP 3.2.2 on Linux** (virtual screen,
 driven by a script): menu, window in French and in English, mouse gesture,

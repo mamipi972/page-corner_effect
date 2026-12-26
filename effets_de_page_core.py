@@ -149,7 +149,7 @@ DENTS = 14.0                           # relief d'une déchirure de coin, de tro
 FRANGE = 11.0                          # largeur de la frange de papier
 OCTAVES = [(185.0, 0.50), (63.0, 0.28), (22.0, 0.14), (7.0, 0.09)]   # (longueur d'onde, poids)
 PAS_CONTOUR = 3.0                      # écart entre deux points du contour
-OMBRE_DECHIRURE = (5.0, 8.0, 9.0)      # décalage x, y et flou de l'ombre du papier
+OMBRE_DECHIRURE = (8.0, 13.0, 13.0)     # décalage x, y et flou de l'ombre du papier
 LUMIERE = (-0.42, -0.55, 0.72)         # direction de la lumière (normalisée à 0,1 % près)
 FLOU_REDUIT = 3.0                      # px : flou appliqué sur une copie réduite
 
@@ -731,9 +731,14 @@ def dessine_ombre(scene, p, s=1.0):
         ctx.rectangle(0, 0, w, h)
         ctx.clip()
         _pose_ombre(ctx, (-marge, -marge, w + marge, h + marge), sig, s, feuille, 1.0)
-        # rien sur le papier lui-même
+        # rien sur le papier lui-même : sa forme est dessinée à part, puis retirée d'un coup
+        # (la retirer morceau par morceau effacerait aussi l'ombre au fond des trous)
+        forme, c2, _x, _y = _toile((0, 0, w, h), s, cairo.FORMAT_A8)
+        _region(c2, scene, scene["papier"])
+        forme.flush()
+        ctx.identity_matrix()
         ctx.set_operator(cairo.OPERATOR_DEST_OUT)
-        _region(ctx, scene, scene["papier"])
+        ctx.mask_surface(forme, -x, -y)
         ctx.restore()
     if formes:
         def portees(c):

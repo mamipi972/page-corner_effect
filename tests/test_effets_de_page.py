@@ -161,6 +161,23 @@ class Moteur(unittest.TestCase):
             surf, x, y = core.dessine_ombre(core.prepare(p, W, H), p)
             self.assertEqual((x, y, surf.get_width(), surf.get_height()), (0, 0, W, H))
 
+    def test_ombre_au_fond_de_la_dechirure(self):
+        """L'ombre se voit dans la partie découverte, et jamais sur le papier resté en place."""
+        for effet in core.UTILE["graine"]:
+            p = reglages(effet=effet, ombre=100, coin="bd", taille=50)
+            scene = core.prepare(p, W, H)
+            scene["porte_ombre"] = []               # sans l'ombre du rabat ni du rouleau
+            surf, _x, _y = core.dessine_ombre(scene, p)
+            papier = cairo.ImageSurface(cairo.FORMAT_A8, W, H)
+            core._region(cairo.Context(papier), scene, scene["papier"])
+            papier.flush()
+            pas, plein = papier.get_stride(), bytes(papier.get_data())
+            ombre = bytes(surf.get_data())[3::4]
+            dedans = [ombre[y * W + x] for y in range(H) for x in range(W) if plein[y * pas + x] == 0]
+            dessus = [ombre[y * W + x] for y in range(H) for x in range(W) if plein[y * pas + x] == 255]
+            self.assertGreater(max(dedans), 100, effet)
+            self.assertLessEqual(max(dessus), 1, effet)
+
     def test_composition(self):
         rouge, vert = unie(W, H, (1, 0, 0)), unie(W, H, (0, 1, 0))
         p = reglages(effet="trou", ombre=0, taille=50)
